@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1. Utama — FormasiLab</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Top Navigation Shell -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-gutter-lg h-16 flex items-center justify-between gap-gutter-lg">
+        <a href="index.html" class="flex items-center gap-gutter-sm group">
+          <span class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+              <line x1="12" y1="4" x2="12" y2="20"></line>
+              <circle cx="12" cy="12" r="3"></circle>
+              <circle cx="7" cy="8" r="1.2" fill="currentColor"></circle>
+              <circle cx="17" cy="16" r="1.2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface tracking-tight">FormasiLab</span>
+        </a>
+
+        <nav aria-label="Navigasi utama" class="flex items-center gap-gutter-xs">
+          <a href="index.html" aria-current="page" class="px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">1. Utama</span>
+          </a>
+          <a href="input-data.html" class="px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">2. Input data</span>
+          </a>
+          <a href="hasil-pengujian.html" class="px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">3. Hasil</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-[1200px] w-full mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Hero Section (Asymmetric Editorial Split) -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl">
+        <div class="lg:col-span-8 flex flex-col gap-gutter-sm">
+          <h1 data-design-text-token="display-lg" class="font-headline text-display-lg text-light-on-surface text-balance">
+            Penyusun kombinasi formasi tim
+          </h1>
+          <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary">
+            Permutasi O(n!): iteratif vs rekursif
+          </p>
+        </div>
+        <div class="lg:col-span-4 flex lg:justify-end items-center gap-gutter-md">
+          <!-- COMPONENT: button-with-icon -->
+          <a href="input-data.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container active:scale-[0.99] transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span data-design-text-token="label-lg">Mulai</span>
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Tactical Pitch Visual Stage -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl overflow-hidden">
+        <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">stadium</span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Pratinjau papan formasi</h2>
+            </div>
+            <span id="selected-player-chip" data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-0.5 rounded bg-light-surface-container text-light-primary">
+              CB · Idzes (OVR 88)
+            </span>
+          </div>
+          <div class="flex items-center gap-gutter-xs bg-light-surface-container-low p-gutter-xs rounded" role="group" aria-label="Pilih contoh formasi">
+            <button type="button" data-preset="442" id="btn-442" class="px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-mono text-mono-sm transition-colors duration-state-change">4-4-2</button>
+            <button type="button" data-preset="433" id="btn-433" class="px-gutter-md py-gutter-xs rounded text-light-on-surface-variant hover:text-light-on-surface font-mono text-mono-sm transition-colors duration-state-change">4-3-3</button>
+            <button type="button" data-preset="352" id="btn-352" class="px-gutter-md py-gutter-xs rounded text-light-on-surface-variant hover:text-light-on-surface font-mono text-mono-sm transition-colors duration-state-change">3-5-2</button>
+          </div>
+        </div>
+
+        <!-- Pitch Canvas -->
+        <div class="relative w-full min-h-[340px] bg-pitch-turf overflow-hidden flex items-center justify-center p-gutter-lg">
+          <!-- Alternating Turf Stripes -->
+          <div class="absolute inset-0 grid grid-cols-8 pointer-events-none opacity-45">
+            <div class="bg-pitch-turf-alt"></div>
+            <div></div>
+            <div class="bg-pitch-turf-alt"></div>
+            <div></div>
+            <div class="bg-pitch-turf-alt"></div>
+            <div></div>
+            <div class="bg-pitch-turf-alt"></div>
+            <div></div>
+          </div>
+
+          <!-- SVG Pitch Markings -->
+          <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-35 text-pitch-line" viewBox="0 0 1000 360" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="24" y="20" width="952" height="320" rx="4"></rect>
+            <line x1="500" y1="20" x2="500" y2="340"></line>
+            <circle cx="500" cy="180" r="52"></circle>
+            <circle cx="500" cy="180" r="4" fill="currentColor"></circle>
+            <rect x="24" y="95" width="110" height="170"></rect>
+            <rect x="24" y="135" width="42" height="90"></rect>
+            <rect x="866" y="95" width="110" height="170"></rect>
+            <rect x="934" y="135" width="42" height="90"></rect>
+          </svg>
+
+          <!-- Tactical Formation Lines + Dynamic Player Nodes -->
+          <div class="relative z-10 w-full max-w-4xl h-[340px]">
+            <svg id="pitch-lines" class="absolute inset-0 w-full h-full pointer-events-none opacity-40 text-pitch-line" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="0.45" stroke-dasharray="1.5 1.5"></svg>
+            <div id="pitch-nodes" class="relative w-full h-full">
+              <!-- Populated by js/index.js -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom 3 Compact Info Blocks (Varied, Anti-Slop, Minimal Text) -->
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+        <!-- Cara kerja -->
+        <article data-component-id="card-elevated-steps" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Cara kerja</h3>
+            <span class="material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">route</span>
+          </div>
+          <div class="grid grid-cols-3 gap-gutter-sm">
+            <a href="input-data.html" class="bg-light-surface-container-low hover:bg-light-surface-container rounded p-gutter-sm flex flex-col gap-gutter-xs transition-colors duration-state-change">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">1. Input</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Pilih n &amp; slot</span>
+            </a>
+            <a href="input-data.html" class="bg-light-surface-container-low hover:bg-light-surface-container rounded p-gutter-sm flex flex-col gap-gutter-xs transition-colors duration-state-change">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">2. Uji n!</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Hitung skor</span>
+            </a>
+            <a href="hasil-pengujian.html" class="bg-light-surface-container-low hover:bg-light-surface-container rounded p-gutter-sm flex flex-col gap-gutter-xs transition-colors duration-state-change">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">3. Hasil</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Grafik &amp; waktu</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Tentang dataset -->
+        <article data-component-id="card-elevated-schema" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Tentang dataset</h3>
+            <span class="material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">table_chart</span>
+          </div>
+          <div class="flex flex-wrap gap-gutter-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded bg-light-surface-container text-light-on-surface">Nama</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded bg-light-surface-container text-light-on-surface">Posisi</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded bg-light-surface-container text-light-on-surface">Overall</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Format CSV / Excel, 1–10 pemain.</p>
+        </article>
+
+        <!-- Tentang algoritma -->
+        <article data-component-id="card-elevated-algo" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Tentang algoritma</h3>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary">O(n!)</span>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div class="border border-light-outline-variant rounded p-gutter-sm flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="w-2 h-2 rounded-full bg-light-primary"></span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Iteratif</span>
+              </div>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Loop stack-free</span>
+            </div>
+            <div class="border border-light-outline-variant rounded p-gutter-sm flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="w-2 h-2 rounded-full bg-light-tertiary"></span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Rekursif</span>
+              </div>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Backtracking</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="js/index.js" defer></script>
+</body>
+</html>
